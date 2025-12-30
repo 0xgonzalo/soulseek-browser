@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Browser to Soulseek</title>
+    <link rel="stylesheet" href="popup.css">
+</head>
+
+<body>
+    <div id="app">
+        <!-- Onboarding Screen (shown when slskd is not configured) -->
+        <div id="onboarding-screen" class="hidden">
+            <div class="onboarding-icon">🎵</div>
+            <h2>Welcome to Soulseek Sync</h2>
+            <p>This extension requires <strong>slskd</strong> running locally to search and download from Soulseek.</p>
+
+            <div class="onboarding-steps">
+                <div class="step">
+                    <span class="step-num">1</span>
+                    <span>Run <code>./setup.sh</code> from the extension folder</span>
+                </div>
+                <div class="step">
+                    <span class="step-num">2</span>
+                    <span>Copy your API key from slskd settings</span>
+                </div>
+                <div class="step">
+                    <span class="step-num">3</span>
+                    <span>Paste it in the extension Options</span>
+                </div>
+            </div>
+
+            <button id="open-options-btn" class="primary-btn">Open Options</button>
+            <button id="retry-connection-btn" class="secondary-btn">Retry Connection</button>
+        </div>
+
+        <!-- Main App Screen -->
+        <div id="main-screen">
+            <header>
+                <h1>Soulseek Sync</h1>
+                <div id="status-badge" class="badge">Idle</div>
+            </header>
+
+            <main>
+                <section id="now-playing">
+                    <div class="label">Now Playing:</div>
+                    <div id="song-info">Detecting...</div>
+                </section>
+
+                <section id="controls">
+                    <button id="detect-btn">Detect Song</button>
+                    <button id="search-btn" disabled>Search Soulseek</button>
+                </section>
+
+                <section id="results-container" class="hidden">
+                    <div class="label">Search Results:</div>
+                    <ul id="results-list"></ul>
+                </section>
+            </main>
+
+            <footer>
+                <label class="switch">
+                    <input type="checkbox" id="auto-mode">
+                    <span class="slider round"></span>
+                </label>
+                <span>Auto Mode</span>
+            </footer>
+        </div>
+    </div>
+    <script type="module" src="popup.ts"></script>
+</body>
+
+</html>

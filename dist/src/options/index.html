@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Soulseek Sync Options</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            padding: 2rem;
+            background: #121212;
+            color: white;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #b0b0b0;
+        }
+
+        input[type="text"],
+        input[type="password"] {
+            width: 100%;
+            padding: 0.5rem;
+            background: #1e1e1e;
+            border: 1px solid #333;
+            color: white;
+            border-radius: 4px;
+        }
+
+        button {
+            padding: 0.75rem 1.5rem;
+            background: #5c6bc0;
+            border: none;
+            color: white;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .help {
+            font-size: 0.8rem;
+            color: #777;
+            margin-top: 0.25rem;
+        }
+    </style>
+  <script type="module" crossorigin src="/assets/index.html-BJhUQqjI.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/modulepreload-polyfill-B5Qt9EMX.js">
+</head>
+
+<body>
+    <div class="container">
+        <h1>Settings</h1>
+
+        <div class="form-group">
+            <label for="slskd-url">slskd API URL</label>
+            <input type="text" id="slskd-url" placeholder="http://localhost:5030/api/v0">
+            <div class="help">Default: http://localhost:5030/api/v0</div>
+        </div>
+
+        <div class="form-group">
+            <label for="slskd-key">slskd API Key</label>
+            <input type="password" id="slskd-key" placeholder="Your API Key">
+        </div>
+
+        <hr style="border: 0; border-top: 1px solid #333; margin: 2rem 0;">
+
+        <div class="form-group">
+            <label>
+                <input type="checkbox" id="prefer-flac"> Prefer FLAC
+            </label>
+        </div>
+
+        <button id="save-btn">Save Settings</button>
+        <span id="status" style="margin-left: 1rem; color: #4caf50;"></span>
+    </div>
+</body>
+
+</html>
